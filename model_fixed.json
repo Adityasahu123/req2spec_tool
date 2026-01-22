@@ -1,0 +1,52 @@
+This is an API documentation for a booking system. Here's a breakdown of the endpoints and their responses:
+
+**Endpoints**
+
+1. **GET /bookings**
+	* Returns a list of all bookings.
+	* Response: `200 OK` if successful, `500 Internal Server Error` if unsuccessful
+2. **POST /bookings**
+	* Creates a new booking with the given details.
+	* Response:
+		+ `201 Created` if successful
+		+ `400 Bad Request` if insufficient data or validation errors
+		+ `500 Internal Server Error` if unsuccessful
+3. **GET /bookings/{id}`
+	* Retrieves a single booking by ID.
+	* Response: `200 OK` if successful, `404 Not Found` if booking not found
+
+**Request Examples**
+
+1. **GET /bookings**
+```json
+GET /bookings HTTP/1.1
+Host: example.com
+```
+2. **POST /bookings**
+```json
+POST /bookings HTTP/1.1
+Host: example.com
+Content-Type: application/json
+
+{
+  "customer_id": 123,
+  "date": "2023-02-15",
+  "room_type": "Standard"
+}
+```
+3. **GET /bookings/{id}`
+```json
+GET /bookings/123 HTTP/1.1
+Host: example.com
+```
+
+**Error Handling**
+
+The API returns the following error codes:
+
+* `400 Bad Request` if insufficient data or validation errors
+* `404 Not Found` if booking not found
+
+These error codes are used to handle errors and provide feedback to users in a user-friendly way.
+
+Note that this is just an example of how you might use this API, and you should adjust the request examples according to your specific implementation. Additionally, you may want to add additional validation or error handling to ensure the data is valid and consistent with your business requirements.

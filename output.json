@@ -1,0 +1,121 @@
+{
+  "summary": "Build a simple hotel booking app where users can search rooms, book, cancel bookings, and admins can manage hotels and rooms.",
+  "assumptions": [
+    "Users must login to book or cancel a room.",
+    "Rooms have availability based on date range.",
+    "Admins can add/update rooms and hotels.",
+    "Bookings store status (PENDING_PAYMENT, CONFIRMED, CANCELLED).",
+    "A database stores users, hotels, rooms, and bookings."
+  ],
+  "modules": [
+    {
+      "name": "Auth",
+      "responsibility": "user login, token/session management, password hashing",
+      "inputs": ["email", "password"],
+      "outputs": ["token", "user"],
+      "dependencies": ["User DB"]
+    },
+    {
+      "name": "Room Inventory",
+      "responsibility": "list/search rooms with filters and availability",
+      "inputs": ["filters (city, dates, type, price_range)"],
+      "outputs": ["rooms"],
+      "dependencies": ["Hotel DB", "Room DB"]
+    },
+    {
+      "name": "Booking",
+      "responsibility": "create/view/cancel bookings and manage booking status",
+      "inputs": ["user_id", "room_id", "check_in", "check_out"],
+      "outputs": ["booking"],
+      "dependencies": ["Booking DB", "Room DB"]
+    },
+    {
+      "name": "Admin",
+      "responsibility": "manage hotels/rooms and pricing with role checks",
+      "inputs": ["hotel_data", "room_data"],
+      "outputs": ["saved_hotel", "saved_room"],
+      "dependencies": ["Hotel DB", "Room DB"]
+    }
+  ],
+  "data_models": [
+    {
+      "name": "User",
+      "fields": ["id: uuid", "name: string", "email: string", "password_hash: string", "role: string"],
+      "primary_key": "id"
+    },
+    {
+      "name": "Hotel",
+      "fields": ["id: uuid", "name: string", "address: string", "city: string"],
+      "primary_key": "id"
+    },
+    {
+      "name": "Room",
+      "fields": ["id: uuid", "hotel_id: uuid", "type: string", "price: float", "is_available: bool"],
+      "primary_key": "id"
+    },
+    {
+      "name": "Booking",
+      "fields": ["id: uuid", "user_id: uuid", "room_id: uuid", "check_in: date", "check_out: date", "status: string"],
+      "primary_key": "id"
+    }
+  ],
+  "api_endpoints": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "purpose": "login user",
+      "request_body": ["email", "password"],
+      "response_body": ["token", "user"]
+    },
+    {
+      "method": "GET",
+      "path": "/rooms",
+      "purpose": "list/search rooms",
+      "request_body": ["filters"],
+      "response_body": ["rooms"]
+    },
+    {
+      "method": "POST",
+      "path": "/bookings",
+      "purpose": "create booking",
+      "request_body": ["room_id", "check_in", "check_out"],
+      "response_body": ["booking"]
+    },
+    {
+      "method": "GET",
+      "path": "/bookings/{id}",
+      "purpose": "view booking",
+      "request_body": ["id"],
+      "response_body": ["booking"]
+    },
+    {
+      "method": "DELETE",
+      "path": "/bookings/{id}",
+      "purpose": "cancel booking",
+      "request_body": ["id"],
+      "response_body": ["status"]
+    },
+    {
+      "method": "POST",
+      "path": "/admin/rooms",
+      "purpose": "add/update room",
+      "request_body": ["hotel_id", "type", "price"],
+      "response_body": ["room"]
+    }
+  ],
+  "pseudocode": [
+    {
+      "flow_name": "Book Room Flow",
+      "steps": [
+        "Validate user session token",
+        "Validate input: room_id, check_in, check_out",
+        "Check room availability for the date range",
+        "Calculate total price = nights * room.price",
+        "Create booking record with status=PENDING_PAYMENT",
+        "Process payment and confirm transaction",
+        "Update booking status=CONFIRMED and reserve room dates",
+        "Return booking confirmation (booking_id, status)"
+      ]
+    }
+  ]
+}

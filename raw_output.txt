@@ -1,0 +1,21 @@
+[SUMMARY]
+Build a Simple Hotel Booking App
+
+[ASSUMPTIONS]
+User will be able to search for available rooms.
+Room owner will be able to book rooms and cancel bookings.
+
+[PSEUDOCODE]
+1. Validate user session
+2. Fetch available rooms for current date and location.
+3. Check if room is available for the selected dates.
+4. If available, calculate total price of booking (including taxes).
+5. Create new booking with status=CONFIRMED.
+6. Save new booking to database.
+7. Display confirmation message to user.
+8. Update availability in database based on new booking.
+
+[MODULES]
+- Search Rooms: list/search rooms | inputs: filters | outputs: rooms | deps: Room DB
+- Book Booking: create/cancel bookings | inputs: room_id, check_in, check_out | outputs: booking | deps: Booking DB
+- Manage Hotels/Rooms: admin manage hotels/rooms | inputs: room data | outputs: room saved | deps: Hotel DB, Room DB

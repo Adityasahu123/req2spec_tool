@@ -1,0 +1,55 @@
+You MUST follow the TAG format exactly. Do NOT write anything else.
+
+[TAGS YOU MUST USE]
+[SUMMARY]
+[ASSUMPTIONS]
+[MODULES]
+[DATA_MODELS]
+[API_ENDPOINTS]
+[PSEUDOCODE]
+
+Rules:
+- After each tag, write content.
+- All list items MUST start with "- ".
+- Do NOT skip any section.
+- Do NOT output JSON.
+
+[SUMMARY]
+(one line)
+
+[ASSUMPTIONS]
+- (at least 2)
+
+[MODULES]
+- Auth: user login and token | inputs: email,password | outputs: token,user | deps: User DB
+- Room Inventory: list/search rooms | inputs: filters | outputs: rooms | deps: Room DB
+- Booking: create/cancel bookings | inputs: user_id,room_id,dates | outputs: booking | deps: Booking DB
+- Admin: manage hotels/rooms | inputs: room data | outputs: room saved | deps: Hotel DB, Room DB
+
+[DATA_MODELS]
+- User | pk: id | fields: id: uuid, name: string, email: string, password_hash: string, role: string
+- Hotel | pk: id | fields: id: uuid, name: string, address: string, city: string
+- Room | pk: id | fields: id: uuid, hotel_id: uuid, type: string, price: float, is_available: bool
+- Booking | pk: id | fields: id: uuid, user_id: uuid, room_id: uuid, check_in: date, check_out: date, status: string
+
+[API_ENDPOINTS]
+- POST /auth/login | purpose: login | req: email,password | res: token,user
+- GET /rooms | purpose: list rooms | req: filters | res: rooms
+- POST /bookings | purpose: create booking | req: room_id,check_in,check_out | res: booking
+- GET /bookings/{id} | purpose: view booking | req: id | res: booking
+- DELETE /bookings/{id} | purpose: cancel booking | req: id | res: status
+- POST /admin/rooms | purpose: add/update room | req: hotel_id,type,price | res: room
+
+[PSEUDOCODE]
+Flow: Book Room Flow
+- Validate user session
+- Fetch available rooms
+- Validate room availability for dates
+- Calculate total price
+- Create booking with status=CONFIRMED
+- Return booking confirmation
+
+Now generate the same TAG format for this business requirement:
+"{{REQUIREMENT}}"
+IMPORTANT: Always fill [PSEUDOCODE] section.
+Pseudocode must include 6-8 steps.
